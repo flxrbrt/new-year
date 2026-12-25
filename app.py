@@ -21,3 +21,8 @@ def home():
         return redirect("/")
     greetings = query("SELECT * FROM greetings")
     return render_template("index.html", greetings=greetings)
+
+@app.route("/delete/<int:id>", methods=["POST"])
+def delete(id):
+    query("DELETE FROM greetings WHERE id = ?", (id,))
+    return redirect("/")

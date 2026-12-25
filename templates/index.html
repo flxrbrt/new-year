@@ -11,6 +11,11 @@
 
 <ul>
     {% for g in greetings %}
-        <li><b>{{ g.name }}</b>: {{ g.message }}</li>
+        <li>
+            <b>{{ g.name }}</b>: {{ g.message }}
+            <form method="post" action="/delete/{{ g.id }}" style="display:inline">
+                <button onclick="return confirm('Delete this greeting?')">Delete</button>
+            </form>
+        </li>
     {% endfor %}
 </ul>
