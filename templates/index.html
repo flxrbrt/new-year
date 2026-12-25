@@ -13,6 +13,7 @@
     {% for g in greetings %}
         <li>
             <b>{{ g.name }}</b>: {{ g.message }}
+            <a href="/edit/{{ g.id }}">Edit</a>
             <form method="post" action="/delete/{{ g.id }}" style="display:inline">
                 <button onclick="return confirm('Delete this greeting?')">Delete</button>
             </form>

@@ -26,3 +26,14 @@ def home():
 def delete(id):
     query("DELETE FROM greetings WHERE id = ?", (id,))
     return redirect("/")
+
+@app.route("/edit/<int:id>", methods=["GET", "POST"])
+def edit(id):
+    if request.method == "POST":
+        query("UPDATE greetings SET name = ?, message = ? WHERE id = ?",
+                (request.form["name"], request.form["message"], id))
+        return redirect("/")
+    rows = query("SELECT * FROM greetings WHERE id = ?", (id,))
+    if not rows:
+        return redirect("/")
+    return render_template("edit.html", greeting=rows[0])
