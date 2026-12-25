@@ -1,8 +1,14 @@
-from flask import Flask
+from flask import Flask, render_template, request, redirect
 
 app = Flask(__name__)
+greetings = []
 
-
-@app.route("/")
+@app.route("/", methods=["GET", "POST"])
 def home():
-    return "My Repair Request Log"
+    if request.method == "POST":
+        greetings.append({
+            "name": request.form["name"],
+            "message": request.form["message"],
+        })
+        return redirect("/")
+    return render_template("index.html", greetings=greetings)

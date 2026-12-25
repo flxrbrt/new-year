@@ -1,0 +1,16 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>New Year Greetings</title>
+<h1>Happy New Year 2027!</h1>
+
+<form method="post">
+    <input name="name" placeholder="Your Name" required>
+    <input name="message" placeholder="Your Greeting" required>
+    <button>Send</button>
+</form>
+
+<ul>
+    {% for g in greetings %}
+        <li><b>{{ g.name }}</b>: {{ g.message }}</li>
+    {% endfor %}
+</ul>
